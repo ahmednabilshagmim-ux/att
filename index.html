@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>غياب الأحد - احمد نبيل شغميم</title>
+<style>
+body{margin:0;background:#eef2f0;font-family:Tahoma}
+.top{background:#12292c;color:#fff;padding:22px;text-align:center}
+.box{background:#fff;max-width:450px;margin:20px auto;padding:20px;border-radius:12px}
+label{display:block;margin-top:15px;font-weight:bold}
+input{width:100%;padding:13px;margin-top:5px;border:1px solid #ddd;border-radius:10px;box-sizing:border-box;font-size:16px}
+button{width:100%;padding:14px;margin-top:20px;background:#0d7377;color:#fff;border:0;border-radius:10px;font-size:18px;font-weight:bold}
+.msg{text-align:center;font-weight:bold;margin-top:12px}
+.code{background:#fff3cd;padding:10px;text-align:center;border-radius:10px;font-weight:bold}
+</style></head>
+<body>
+<div class="top"><h2>غياب الأحد</h2><p>أ / احمد نبيل شغميم</p><p>كود المحاضرة: 2255</p></div>
+<div class="box">
+<div class="code">كود المحاضرة: 2255</div>
+<label>اسم الطالب</label><input id="name" placeholder="اكتب اسمك بالكامل">
+<label>كود الطالب</label><input id="code" placeholder="مثال: 12345">
+<button onclick="send()">تأكيد وتسجيل الحضور</button>
+<div class="msg" id="m"></div>
+</div>
+<script>
+let data=JSON.parse(localStorage.getItem("att2255")||"[]");
+function send(){
+const name=document.getElementById('name').value.trim();
+const code=document.getElementById('code').value.trim();
+const m=document.getElementById('m');
+if(!name||!code){m.textContent="اكتب اسمك وكودك";m.style.color="red";return;}
+if(data.find(d=>d.code==code)){m.textContent="انت سجلت قبل كده";m.style.color="red";return;}
+data.push({name,code,time:new Date().toLocaleString('ar-EG')});
+localStorage.setItem("att2255",JSON.stringify(data));
+m.textContent="تم تسجيل حضورك يا "+name+" ✅";m.style.color="green";
+}
+</script>
+</body>
+</html>
