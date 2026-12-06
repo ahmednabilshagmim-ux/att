@@ -19,8 +19,8 @@
 </head>
 <body>
 <div class="box">
-  <h2 id="title">سكشن تاكيو احمد 2</h2>
-  <p id="date">الأربعاء 2 ديسمبر 2026</p>
+  <h2 id="title">احمد نبيل شغميم  2</h2>
+  <p id="date">الاثنين</p>
 
   <form id="myForm">
     <label>اسم الطالب</label>
@@ -60,7 +60,7 @@
   }
 
   // 2 - الباسورد بتاع السكشن - غيره زي ما انت عايز
-  const CORRECT_PASS = "1234";
+  const CORRECT_PASS = "2255";
 
   document.getElementById("myForm").addEventListener("submit", function(e){
     e.preventDefault();
